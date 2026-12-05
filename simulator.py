@@ -15,7 +15,7 @@ RISK = ('low', 'moderate', 'high', 'critical')
 def number(value, name, low, high):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f'{name}: deve ser um número.')
-    if not math.isfinite(value) or not low <= value <= high:
+    if not low <= value <= high or not math.isfinite(value):
         raise ValueError(f'{name}: valor fora do intervalo permitido ({low} a {high}).')
     return float(value)
 
@@ -62,8 +62,9 @@ def normalize_parameters(p):
     return result
 
 
-def _run(rows, p, early_start=None):
-    """Reactive baseline; optionally allow earlier pumping from early_start.
+def _run(rows, p, early_start=None, early_end=None):
+    """Reactive baseline; optionally allow earlier pumping in [start, end).
+    If end is None the authorization remains until the end of the forecast.
     5-min substeps. Rain is uniformly distributed inside each forecast hour.
     Natural drainage is a toy head-dependent approximation, no reverse flow.
     Pump discharge assumed independent of tide; retains 5% storage when pumping.
@@ -85,7 +86,8 @@ def _run(rows, p, early_start=None):
             natural_rate = p['drainage_capacity_m3h'] * min(1, math.sqrt(max(0, head)/1.0))
             natural = min(available, natural_rate/SUBSTEPS)
             available -= natural
-            active = available >= 0.55*cap or (early_start is not None and i >= early_start)
+            early_active = early_start is not None and i >= early_start and (early_end is None or i < early_end)
+            active = available >= 0.55*cap or early_active
             pump = min(p['pump_capacity_m3h']/SUBSTEPS, max(0, available-0.05*cap)) if active else 0.0
             available -= pump
             extra = max(0, available-cap)
@@ -110,21 +112,27 @@ def simulate(payload):
     rows = normalize_forecast(payload.get('forecast'))
     reactive = _run(rows, p)
     predictive = reactive
-    # Search candidate early starts only if the baseline forecasts overflow.
-    # Minimize spilled volume first, then pumped volume as a proxy for effort.
-    if reactive['overflow_m3'] > 1e-8:
+    # Search all contiguous hourly windows of early pumping, retaining the
+    # reactive baseline as an option. The reactive threshold still applies
+    # outside the window. Minimize overflow, then pumped volume (not energy).
+    if reactive['overflow_m3'] > 1e-8 and p['pump_capacity_m3h'] > 0:
         def score(r):
             return (round(r['overflow_m3'], 6), round(r['pumped_m3'], 6))
+        best_score = score(predictive)
         for start in range(len(rows)):
-            candidate = _run(rows, p, start)
-            if score(candidate) < score(predictive):
-                predictive = candidate
+            for end in range(start+1, len(rows)+1):
+                candidate = _run(rows, p, start, end)
+                candidate_score = score(candidate)
+                if candidate_score < best_score:
+                    predictive, best_score = candidate, candidate_score
     timeline = []
     for row, a, b in zip(rows, reactive['timeline'], predictive['timeline']):
         timeline.append(dict(**row, reactive_volume_m3=round(a['volume'], 3),
                              predictive_volume_m3=round(b['volume'], 3),
                              reactive_overflow_m3=round(a['overflow'], 3),
-                             predictive_overflow_m3=round(b['overflow'], 3), risk_level=a['risk']))
+                             predictive_overflow_m3=round(b['overflow'], 3),
+                             reactive_pumped_m3=round(a['pumped'], 3),
+                             predictive_pumped_m3=round(b['pumped'], 3), risk_level=a['risk']))
     windows = [x['time'] for x in timeline if x['risk_level'] in ('high', 'critical')]
     def totals(r):
         return {k: round(r[k], 3) for k in ('overflow_m3', 'pumped_m3', 'peak_volume_m3')}

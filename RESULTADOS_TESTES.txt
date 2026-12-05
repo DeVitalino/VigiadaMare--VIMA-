@@ -1,0 +1,78 @@
+VIGIA DA MARÉ — TESTES DA VERSÃO INTEGRADA
+
+test_bad_request (test_backend.HTTPTests.test_bad_request) ... skipped 'Flask não instalado neste ambiente'
+test_forecast_and_simulate (test_backend.HTTPTests.test_forecast_and_simulate) ... skipped 'Flask não instalado neste ambiente'
+test_root (test_backend.HTTPTests.test_root) ... skipped 'Flask não instalado neste ambiente'
+test_unavailable (test_backend.HTTPTests.test_unavailable) ... skipped 'Flask não instalado neste ambiente'
+test_demo_contract_and_reduction (test_backend.SimulationTests.test_demo_contract_and_reduction) ... ok
+test_high_tide_does_not_increase_gravity_drainage (test_backend.SimulationTests.test_high_tide_does_not_increase_gravity_drainage) ... ok
+test_invalid (test_backend.SimulationTests.test_invalid) ... ok
+test_mass_conservation (test_backend.SimulationTests.test_mass_conservation) ... ok
+test_no_water_no_pumping (test_backend.SimulationTests.test_no_water_no_pumping) ... ok
+test_zero_pump (test_backend.SimulationTests.test_zero_pump) ... ok
+test_demo_24_hours (test_backend.WeatherTests.test_demo_24_hours) ... ok
+test_live_alignment (test_backend.WeatherTests.test_live_alignment) ... ok
+test_no_silent_fallback (test_backend.WeatherTests.test_no_silent_fallback) ... ok
+test_bad_parameters (test_servidor_reserva.ReserveHTTPTests.test_bad_parameters) ... 127.0.0.1 - - [05/Dec/2026 06:46:42] "POST /api/simulate HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 06:46:42] "GET /api/forecast?mode=bad HTTP/1.1" 400 -
+ok
+test_demo_simulation (test_servidor_reserva.ReserveHTTPTests.test_demo_simulation) ... 127.0.0.1 - - [05/Dec/2026 06:46:42] "GET /api/forecast?mode=demo HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 06:46:43] "POST /api/simulate HTTP/1.1" 200 -
+ok
+test_index_static_and_private_files (test_servidor_reserva.ReserveHTTPTests.test_index_static_and_private_files) ... 127.0.0.1 - - [05/Dec/2026 06:46:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 06:46:43] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 06:46:43] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 06:46:43] "GET /static/js/demo.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 06:46:43] "GET /static/../app.py HTTP/1.1" 404 -
+ok
+test_live_failure (test_servidor_reserva.ReserveHTTPTests.test_live_failure) ... 127.0.0.1 - - [05/Dec/2026 06:46:43] "GET /api/forecast?mode=live HTTP/1.1" 503 -
+ok
+test_bad_numeric_inputs_are_value_errors (test_simulator_revision.SimulatorRevisionTests.test_bad_numeric_inputs_are_value_errors) ... ok
+test_demo_regression_and_less_pumping (test_simulator_revision.SimulatorRevisionTests.test_demo_regression_and_less_pumping) ... ok
+test_dry_and_zero_pump (test_simulator_revision.SimulatorRevisionTests.test_dry_and_zero_pump) ... ok
+test_mass_conservation_for_finite_windows (test_simulator_revision.SimulatorRevisionTests.test_mass_conservation_for_finite_windows) ... ok
+test_no_forecasted_overflow_keeps_reactive (test_simulator_revision.SimulatorRevisionTests.test_no_forecasted_overflow_keeps_reactive) ... ok
+test_one_hour_extreme_values (test_simulator_revision.SimulatorRevisionTests.test_one_hour_extreme_values) ... ok
+test_random_scenarios_no_worse_than_original (test_simulator_revision.SimulatorRevisionTests.test_random_scenarios_no_worse_than_original) ... ok
+test_schema_matches_original_contract (test_simulator_revision.SimulatorRevisionTests.test_schema_matches_original_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.576s
+
+OK (skipped=4)
+
+PASS HTTP raiz e HTML correto
+PASS HTTP demo 24 horas
+PASS HTTP simulação Python rev2
+PASS HTTP parâmetros inválidos
+PASS HTTP arquivo privado não servido
+PASS server valores iniciais
+PASS server origem correta
+PASS server gráficos e linha do tempo
+PASS server reprodução hora a hora
+PASS server reprodução automática
+PASS server cenário sem chuva
+PASS server bomba zero
+PASS server geração relatório
+PASS server sem fallback fictício em live
+PASS server responsivo sem overflow
+PASS server sem exceções JS
+PASS offline valores iniciais
+PASS offline origem correta
+PASS offline gráficos e linha do tempo
+PASS offline reprodução hora a hora
+PASS offline reprodução automática
+PASS offline cenário sem chuva
+PASS offline bomba zero
+PASS offline geração relatório
+PASS offline sem fallback fictício em live
+PASS offline responsivo sem overflow
+PASS offline sem exceções JS
+TOTAL 27
+
+41 cenários: Python e JavaScript equivalentes (tolerância numérica de 0,001 para arredondamento).
+Python sem bibliotecas externas (-S): servidor reserva HTTP demo e simulação aprovados.
+node --check: ambos scripts JavaScript aprovados.
+HTTP do Flask (4 testes): não executado — Flask indisponível.
+API externa: não confirmada — falha DNS.
+Chromium: DOM injetado e ponte HTTP de teste; navegação direta e CDN não verificadas devido à política do ambiente.
