@@ -1,0 +1,13 @@
+{
+  "region": "Itapagipe",
+  "validated": false,
+  "sea_level_reference": "MSL",
+  "parameters": {
+    "area_m2": 100000,
+    "runoff_coefficient": 0.8,
+    "storage_capacity_m3": 4000,
+    "drainage_capacity_m3h": 2400,
+    "pump_capacity_m3h": 600,
+    "initial_volume_m3": 1200
+  }
+}

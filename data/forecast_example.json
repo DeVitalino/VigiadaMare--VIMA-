@@ -1,0 +1,129 @@
+{
+  "source": "demo",
+  "region": "Itapagipe",
+  "timezone": "America/Bahia",
+  "updated_at": "2026-12-05T02:00:00-03:00",
+  "sea_level_reference": "MSL",
+  "forecast": [
+    {
+      "time": "2026-12-05T03:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": -0.65
+    },
+    {
+      "time": "2026-12-05T04:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": -0.5
+    },
+    {
+      "time": "2026-12-05T05:00:00-03:00",
+      "precipitation_mm": 2.0,
+      "sea_level_m": -0.2
+    },
+    {
+      "time": "2026-12-05T06:00:00-03:00",
+      "precipitation_mm": 5.0,
+      "sea_level_m": 0.1
+    },
+    {
+      "time": "2026-12-05T07:00:00-03:00",
+      "precipitation_mm": 12.0,
+      "sea_level_m": 0.4
+    },
+    {
+      "time": "2026-12-05T08:00:00-03:00",
+      "precipitation_mm": 28.0,
+      "sea_level_m": 0.7
+    },
+    {
+      "time": "2026-12-05T09:00:00-03:00",
+      "precipitation_mm": 40.0,
+      "sea_level_m": 0.9
+    },
+    {
+      "time": "2026-12-05T10:00:00-03:00",
+      "precipitation_mm": 35.0,
+      "sea_level_m": 0.85
+    },
+    {
+      "time": "2026-12-05T11:00:00-03:00",
+      "precipitation_mm": 20.0,
+      "sea_level_m": 0.65
+    },
+    {
+      "time": "2026-12-05T12:00:00-03:00",
+      "precipitation_mm": 8.0,
+      "sea_level_m": 0.3
+    },
+    {
+      "time": "2026-12-05T13:00:00-03:00",
+      "precipitation_mm": 2.0,
+      "sea_level_m": -0.1
+    },
+    {
+      "time": "2026-12-05T14:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": -0.45
+    },
+    {
+      "time": "2026-12-05T15:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": -0.65
+    },
+    {
+      "time": "2026-12-05T16:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": -0.55
+    },
+    {
+      "time": "2026-12-05T17:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": -0.3
+    },
+    {
+      "time": "2026-12-05T18:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": 0.0
+    },
+    {
+      "time": "2026-12-05T19:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": 0.35
+    },
+    {
+      "time": "2026-12-05T20:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": 0.65
+    },
+    {
+      "time": "2026-12-05T21:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": 0.8
+    },
+    {
+      "time": "2026-12-05T22:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": 0.65
+    },
+    {
+      "time": "2026-12-05T23:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": 0.35
+    },
+    {
+      "time": "2026-12-06T00:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": 0.0
+    },
+    {
+      "time": "2026-12-06T01:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": -0.35
+    },
+    {
+      "time": "2026-12-06T02:00:00-03:00",
+      "precipitation_mm": 0.0,
+      "sea_level_m": -0.6
+    }
+  ]
+}
